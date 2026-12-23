@@ -9,7 +9,7 @@ public class DBConnection {
     // Chuỗi kết nối JDBC tới SQL Server Express trên máy local
     private static final String URL =
             "jdbc:sqlserver://localhost\\SQLEXPRESS;" // Địa chỉ máy chủ và tên instance SQL Server Express
-            + "databaseName=QuanLySinhVien;" // Tên cơ sở dữ liệu cần kết nối
+            + "databaseName=QuanLySinhVien_kien;" // Tên cơ sở dữ liệu cần kết nối
             + "integratedSecurity=true;" // Xác thực qua tài khoản Windows hiện tại (Windows Authentication)
             + "encrypt=true;" // Bật mã hóa kết nối
             + "trustServerCertificate=true;"; // Tin cậy chứng chỉ tự ký của server local để tránh lỗi SSL
