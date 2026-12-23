@@ -28,19 +28,20 @@ public class SinhVienForm extends JFrame {
     private JTable table;
     private DefaultTableModel model;
 
+    // Khởi tạo giao diện và tải danh sách sinh viên ban đầu
     public SinhVienForm() {
-        initUI();   // Dựng giao diện
-        loadData(); // Tải danh sách sinh viên từ SQL Server khi mở form
+        initUI();
+        loadData();
     }
 
+    // Khu vực nhập thông tin sinh viên, nút CRUD, tìm kiếm và bảng hiển thị
     private void initUI() {
         setTitle("Quan Ly Sinh Vien");
         setSize(780, 480);
         setLocationRelativeTo(null);
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE); // Chỉ đóng form con, không tắt MainForm
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLayout(new BorderLayout(8, 8));
 
-        // Khu vực nhập thông tin sinh viên
         JPanel pnlTop = new JPanel(new GridLayout(3, 4, 8, 8));
         pnlTop.setBorder(BorderFactory.createEmptyBorder(10, 10, 5, 10));
 
@@ -65,7 +66,6 @@ public class SinhVienForm extends JFrame {
         pnlTop.add(new JLabel(""));
         pnlTop.add(new JLabel(""));
 
-        // Khu vực các nút thao tác CRUD và làm mới
         JPanel pnlBtn = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 5));
         JButton btnThem = new JButton("Them");
         JButton btnSua = new JButton("Sua");
@@ -77,7 +77,6 @@ public class SinhVienForm extends JFrame {
         pnlBtn.add(btnXoa);
         pnlBtn.add(btnLamMoi);
 
-        // Khu vực tìm kiếm theo Ma SV, Ho Ten hoặc Lop
         JPanel pnlSearch = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 4));
         txtTimKiem = new JTextField(24);
         JButton btnTimKiem = new JButton("Tim kiem");
@@ -91,12 +90,10 @@ public class SinhVienForm extends JFrame {
         pnlNorth.add(pnlSearch, BorderLayout.SOUTH);
         add(pnlNorth, BorderLayout.NORTH);
 
-        // Bảng hiển thị danh sách sinh viên
         model = new DefaultTableModel(new String[]{"Ma SV", "Ho Ten", "Ngay Sinh", "Gioi Tinh", "Lop"}, 0);
         table = new JTable(model);
         add(new JScrollPane(table), BorderLayout.CENTER);
 
-        // Click chọn dòng trên bảng -> đổ dữ liệu lên các ô nhập
         table.getSelectionModel().addListSelectionListener(e -> {
             int row = table.getSelectedRow();
             if (row >= 0) {
@@ -109,7 +106,6 @@ public class SinhVienForm extends JFrame {
             }
         });
 
-        // Gắn sự kiện cho các nút và phím Enter ở ô tìm kiếm
         btnThem.addActionListener(e -> themSV());
         btnSua.addActionListener(e -> suaSV());
         btnXoa.addActionListener(e -> xoaSV());
